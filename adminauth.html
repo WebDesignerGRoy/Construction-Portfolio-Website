@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Sign In — Roca Group</title>
+<meta name="description" content="Roca Group admin sign in." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="admin-auth">
+  <div class="admin-auth__card">
+    <a href="index.html" class="admin-auth__logo"><img src="assets/Roca Group-01.png" alt="Roca Group" /></a>
+    <h1 id="title">Admin Sign In</h1>
+    <p class="lede" id="lede">Sign in to manage projects and content.</p>
+    <form id="authForm">
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+      <div><label for="password">Password</label><input id="password" name="password" type="password" required minlength="8" /></div>
+      <button type="submit" class="btn btn--hero btn--xl" style="width:100%;" id="submitBtn">Sign In</button>
+    </form>
+    <p class="admin-auth__switch" id="switchRow">No account? <button id="switchBtn" type="button">Create one</button></p>
+    <a href="index.html" class="admin-auth__back">← Back to site</a>
+  </div>
+</div>
+<script>
+  let mode = 'signin';
+  const title = document.getElementById('title');
+  const lede = document.getElementById('lede');
+  const submitBtn = document.getElementById('submitBtn');
+  const switchRow = document.getElementById('switchRow');
+  document.getElementById('switchBtn').addEventListener('click', () => {
+    mode = mode === 'signin' ? 'signup' : 'signin';
+    title.textContent = mode === 'signin' ? 'Admin Sign In' : 'Create Admin Account';
+    lede.textContent = mode === 'signin'
+      ? 'Sign in to manage projects and content.'
+      : "First account becomes the site admin (you'll need to grant the admin role manually).";
+    submitBtn.textContent = mode === 'signin' ? 'Sign In' : 'Create Account';
+    switchRow.innerHTML = mode === 'signin'
+      ? 'No account? <button id="switchBtn" type="button">Create one</button>'
+      : 'Already have one? <button id="switchBtn" type="button">Sign in</button>';
+    document.getElementById('switchBtn').addEventListener('click', arguments.callee);
+  });
+  document.getElementById('authForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    sessionStorage.setItem('roca_admin_demo', '1');
+    window.location.href = 'admin-projects.html';
+  });
+</script>
+</body></html>

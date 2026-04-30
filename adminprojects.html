@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Projects — Roca Group</title>
+<meta name="description" content="Manage Roca Group projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="admin-shell">
+  <header class="admin-header">
+    <div class="container-wide admin-header__inner">
+      <a href="index.html" class="admin-header__brand">
+        <img src="assets/Roca Group-01.png" alt="Roca Group" />
+        <span>Admin</span>
+      </a>
+      <div class="admin-header__actions">
+        <span class="admin-header__email">admin@rocagroup.com</span>
+        <a class="btn btn--ghost btn--sm" href="index.html" target="_blank">View site</a>
+        <button class="btn btn--outline btn--sm" id="signOut">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="admin-main">
+    <div class="container-wide">
+      <div class="admin-callout">
+        <p>Static demo — no backend</p>
+        <p>This static export ships with the project list hardcoded into <code>admin-projects.html</code> and the public pages. To add or edit projects in this version, edit the HTML files directly and re-upload. For a fully editable dashboard, use the original Lovable Cloud build.</p>
+      </div>
+      <div class="admin-toolbar">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h1>Manage projects</h1>
+        </div>
+        <a class="btn btn--accent btn--lg" href="#" onclick="window.showToast('Adding projects requires the Lovable Cloud version.','error');return false;">+ New project</a>
+      </div>
+      <div class="admin-table">
+        <table>
+          <thead><tr><th>Project</th><th>Status</th><th>Sector</th><th style="text-align:right;">Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+  if (sessionStorage.getItem('roca_admin_demo') !== '1') {
+    window.location.replace('admin-auth.html');
+  }
+  const PROJECTS = [{"slug":"harbour-residences","title":"Harbour Residences","status":"completed","sector":"Residential","location":"Waterfront District","client":"Pinnacle Living","duration":"24 months","value":"$48M","cover":"assets/project-1.jpg","summary":"A 64-unit waterfront residential development blending textured concrete, blackened steel and warm timber.","description":"Harbour Residences sets a new standard for coastal living. Sixty-four bespoke apartments distributed across two interlocking volumes, each oriented to capture light, sea breeze and uninterrupted harbour views.\n\nThe build combined precast structural elements with hand-finished cladding, allowing us to deliver complex geometry on a tight programme without compromising the architect's vision.\n\nWe handed over three weeks ahead of contract, with zero outstanding defects on day one."},{"slug":"northgate-tower","title":"Northgate Tower","status":"current","sector":"Commercial","location":"CBD","client":"Northgate Holdings","duration":"36 months","value":"$220M","cover":"assets/project-2.jpg","summary":"A 32-storey commercial tower currently in core construction, targeting 6-Star sustainability certification.","description":"Northgate Tower is a flagship CBD development combining 28 floors of premium workplace, three retail levels at podium, and a sky lobby with shared amenity.\n\nWe are currently completing the structural core at level 22, with façade installation underway from level 4. The programme is tracking on budget and three days ahead of baseline.\n\nThe project targets a 6-Star Green Star rating through a hybrid timber–concrete structural system and an intelligent envelope tuned to local solar conditions."},{"slug":"meridian-logistics","title":"Meridian Logistics Hub","status":"completed","sector":"Industrial","location":"South Industrial","client":"Meridian Freight","duration":"14 months","value":"$36M","cover":"assets/project-3.jpg","summary":"42,000 m² distribution centre with 38 dock doors and integrated office mezzanine.","description":"Meridian needed throughput certainty and they needed it fast. We delivered a 42,000 m² high-bay distribution facility on a tight 14-month programme, including dock infrastructure, racking integration and a two-level office mezzanine.\n\nKey to delivery was a tilt-up panel methodology that compressed the structural programme by nine weeks. The facility was operational within ten days of practical completion."},{"slug":"western-bridge","title":"Western Bridge Crossing","status":"current","sector":"Civil","location":"River West","client":"State Roads Authority","duration":"28 months","value":"$140M","cover":"assets/project-4.jpg","summary":"A 420-metre cable-stayed bridge crossing carrying four traffic lanes and a dedicated cycle/pedestrian deck.","description":"The Western Bridge Crossing is a flagship civil infrastructure project for the region — a 420-metre cable-stayed bridge that will reconnect two long-divided neighbourhoods.\n\nWorks are currently focused on the south pylon, which is approaching its 78-metre full height. River pier construction was completed during the last dry season using a temporary cofferdam system designed in-house.\n\nThe deck launch is scheduled for next quarter, followed by stay-cable tensioning and surfacing."},{"slug":"cedar-park-townhomes","title":"Cedar Park Townhomes","status":"completed","sector":"Residential","location":"Cedar Park","client":"Greenline Developments","duration":"18 months","value":"$22M","cover":"assets/project-1.jpg","summary":"24 architect-designed townhomes around a shared central garden and underground parking.","description":"A boutique residential project of twenty-four three-storey townhomes arranged around a landscaped central courtyard, with a single shared basement carpark and rainwater harvesting system.\n\nMaterials were specified for longevity over fashion: brick to the lower levels, dark zinc to the upper, and copper detailing to thresholds and parapets."},{"slug":"eastern-clinic","title":"Eastern Medical Clinic","status":"current","sector":"Commercial","location":"East Quarter","client":"Eastside Health","duration":"11 months","value":"$18M","cover":"assets/project-2.jpg","summary":"A 4,200 m² ground-up medical clinic with 18 consult rooms, a day-surgery suite and rooftop garden.","description":"A purpose-built primary care and day-surgery facility for Eastside Health. The brief called for natural light in every consult room, low-acoustic finishes throughout, and a rooftop garden for staff respite.\n\nFit-out is currently underway with handover scheduled for Q3."}];
+  document.getElementById('rows').innerHTML = PROJECTS.map(p => `
+    <tr>
+      <td><div class="admin-table__cell-project">
+        <img src="${p.cover}" alt="" />
+        <div><p class="admin-table__title">${p.title}</p><p class="admin-table__sub">${p.location}</p></div>
+      </div></td>
+      <td><span class="status-pill status-pill--${p.status}">${p.status}</span></td>
+      <td style="color:var(--muted-foreground);">${p.sector}</td>
+      <td><div class="admin-table__actions">
+        <a class="btn btn--ghost btn--sm" href="project-detail.html?slug=${p.slug}" target="_blank">View</a>
+      </div></td>
+    </tr>`).join('');
+  document.getElementById('signOut').addEventListener('click', () => {
+    sessionStorage.removeItem('roca_admin_demo');
+    window.location.href = 'admin-auth.html';
+  });
+</script>
+</body></html>

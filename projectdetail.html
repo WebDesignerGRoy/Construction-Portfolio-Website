@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Roca Group</title>
+  <meta name="description" content="Roca Group project detail." />
+  <link rel="canonical" href="/project-detail.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <meta property="og:title" content="Project — Roca Group" />
+  <meta property="og:description" content="Roca Group project detail." />
+  <meta property="og:type" content="website" />
+</head>
+<body>
+<div class="site-shell">
+
+<!-- =================== HEADER =================== -->
+<header class="site-header">
+  <div class="container-wide site-header__inner">
+    <a href="index.html" class="site-header__logo" aria-label="Roca Group home">
+      <img src="assets/Roca Group-01.png" alt="Roca Group" width="140" height="36" />
+    </a>
+    <nav class="site-header__nav" aria-label="Primary">
+      <a class="nav-link" data-nav-link href="index.html">Home</a>
+      <a class="nav-link" data-nav-link href="our-approach.html">Our Approach</a>
+      <a class="nav-link" data-nav-link href="our-sectors.html">Our Sectors</a>
+      <div class="nav-dropdown">
+        <a class="nav-link" data-nav-link href="projects-current.html">Our Projects
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+        <div class="nav-dropdown__menu">
+          <a data-nav-link href="projects-current.html">Current Projects</a>
+          <a data-nav-link href="projects-completed.html">Completed Projects</a>
+        </div>
+      </div>
+      <a class="nav-link" data-nav-link href="contact.html">Contact Us</a>
+    </nav>
+    <a href="contact.html" class="btn btn--accent btn--sm site-header__cta">Start a Project</a>
+    <button class="menu-toggle" data-menu-toggle aria-label="Open menu" aria-expanded="false">
+      <svg data-menu-icon-open viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg data-menu-icon-close viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="mobile-nav">
+    <nav class="container-wide mobile-nav__inner" aria-label="Mobile">
+      <div class="mobile-nav__group"><a class="mobile-nav__link" data-nav-link href="index.html">Home</a></div>
+      <div class="mobile-nav__group"><a class="mobile-nav__link" data-nav-link href="our-approach.html">Our Approach</a></div>
+      <div class="mobile-nav__group"><a class="mobile-nav__link" data-nav-link href="our-sectors.html">Our Sectors</a></div>
+      <div class="mobile-nav__group">
+        <a class="mobile-nav__link" data-nav-link href="projects-current.html">Our Projects</a>
+        <div class="mobile-nav__sub">
+          <a data-nav-link href="projects-current.html">— Current Projects</a>
+          <a data-nav-link href="projects-completed.html">— Completed Projects</a>
+        </div>
+      </div>
+      <div class="mobile-nav__group"><a class="mobile-nav__link" data-nav-link href="contact.html">Contact Us</a></div>
+      <a href="contact.html" class="btn btn--accent">Start a Project</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section style="padding-top:8rem;padding-bottom:3rem;">
+  <div class="container-wide">
+    <a id="backLink" href="projects-completed.html" class="contact-channel" style="text-decoration:none;align-items:center;gap:0.5rem;display:inline-flex;font-size:0.875rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--muted-foreground);">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All projects
+    </a>
+    <div class="detail-meta-bar" id="metaBar"></div>
+    <h1 class="detail-title" id="title">Loading…</h1>
+    <p class="detail-summary" id="summary"></p>
+  </div>
+</section>
+
+<section class="container-wide">
+  <div class="detail-cover"><img id="cover" src="" alt="" /></div>
+</section>
+
+<section class="section">
+  <div class="container-wide detail-body">
+    <div id="description"></div>
+    <aside class="detail-aside" id="meta"></aside>
+  </div>
+</section>
+
+<section class="section--ink cta-banner">
+  <div class="container-wide cta-banner__center">
+    <h2 class="cta-banner__title" style="font-size:clamp(2rem,4vw,2.5rem);">Inspired? Let's build yours.</h2>
+    <a class="btn btn--hero btn--xl" href="contact.html">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+  </div>
+</section>
+
+<script>
+  const PROJECTS = [{"slug":"harbour-residences","title":"Harbour Residences","status":"completed","sector":"Residential","location":"Waterfront District","client":"Pinnacle Living","duration":"24 months","value":"$48M","cover":"assets/project-1.jpg","summary":"A 64-unit waterfront residential development blending textured concrete, blackened steel and warm timber.","description":"Harbour Residences sets a new standard for coastal living. Sixty-four bespoke apartments distributed across two interlocking volumes, each oriented to capture light, sea breeze and uninterrupted harbour views.\n\nThe build combined precast structural elements with hand-finished cladding, allowing us to deliver complex geometry on a tight programme without compromising the architect's vision.\n\nWe handed over three weeks ahead of contract, with zero outstanding defects on day one."},{"slug":"northgate-tower","title":"Northgate Tower","status":"current","sector":"Commercial","location":"CBD","client":"Northgate Holdings","duration":"36 months","value":"$220M","cover":"assets/project-2.jpg","summary":"A 32-storey commercial tower currently in core construction, targeting 6-Star sustainability certification.","description":"Northgate Tower is a flagship CBD development combining 28 floors of premium workplace, three retail levels at podium, and a sky lobby with shared amenity.\n\nWe are currently completing the structural core at level 22, with façade installation underway from level 4. The programme is tracking on budget and three days ahead of baseline.\n\nThe project targets a 6-Star Green Star rating through a hybrid timber–concrete structural system and an intelligent envelope tuned to local solar conditions."},{"slug":"meridian-logistics","title":"Meridian Logistics Hub","status":"completed","sector":"Industrial","location":"South Industrial","client":"Meridian Freight","duration":"14 months","value":"$36M","cover":"assets/project-3.jpg","summary":"42,000 m² distribution centre with 38 dock doors and integrated office mezzanine.","description":"Meridian needed throughput certainty and they needed it fast. We delivered a 42,000 m² high-bay distribution facility on a tight 14-month programme, including dock infrastructure, racking integration and a two-level office mezzanine.\n\nKey to delivery was a tilt-up panel methodology that compressed the structural programme by nine weeks. The facility was operational within ten days of practical completion."},{"slug":"western-bridge","title":"Western Bridge Crossing","status":"current","sector":"Civil","location":"River West","client":"State Roads Authority","duration":"28 months","value":"$140M","cover":"assets/project-4.jpg","summary":"A 420-metre cable-stayed bridge crossing carrying four traffic lanes and a dedicated cycle/pedestrian deck.","description":"The Western Bridge Crossing is a flagship civil infrastructure project for the region — a 420-metre cable-stayed bridge that will reconnect two long-divided neighbourhoods.\n\nWorks are currently focused on the south pylon, which is approaching its 78-metre full height. River pier construction was completed during the last dry season using a temporary cofferdam system designed in-house.\n\nThe deck launch is scheduled for next quarter, followed by stay-cable tensioning and surfacing."},{"slug":"cedar-park-townhomes","title":"Cedar Park Townhomes","status":"completed","sector":"Residential","location":"Cedar Park","client":"Greenline Developments","duration":"18 months","value":"$22M","cover":"assets/project-1.jpg","summary":"24 architect-designed townhomes around a shared central garden and underground parking.","description":"A boutique residential project of twenty-four three-storey townhomes arranged around a landscaped central courtyard, with a single shared basement carpark and rainwater harvesting system.\n\nMaterials were specified for longevity over fashion: brick to the lower levels, dark zinc to the upper, and copper detailing to thresholds and parapets."},{"slug":"eastern-clinic","title":"Eastern Medical Clinic","status":"current","sector":"Commercial","location":"East Quarter","client":"Eastside Health","duration":"11 months","value":"$18M","cover":"assets/project-2.jpg","summary":"A 4,200 m² ground-up medical clinic with 18 consult rooms, a day-surgery suite and rooftop garden.","description":"A purpose-built primary care and day-surgery facility for Eastside Health. The brief called for natural light in every consult room, low-acoustic finishes throughout, and a rooftop garden for staff respite.\n\nFit-out is currently underway with handover scheduled for Q3."}];
+  const ICON = {"pin":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>","briefcase":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/></svg>","calendar":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>","banknote":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>"};
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+  const p = PROJECTS.find(x => x.slug === slug);
+  if (!p) {
+    document.getElementById('title').textContent = 'Project not found';
+    document.getElementById('summary').textContent = '';
+    document.title = 'Project not found — Roca Group';
+  } else {
+    document.title = p.title + ' — Roca Group';
+    document.querySelector('meta[name="description"]').setAttribute('content', p.summary);
+    document.getElementById('title').textContent = p.title;
+    document.getElementById('summary').textContent = p.summary;
+    document.getElementById('cover').src = p.cover;
+    document.getElementById('cover').alt = p.title;
+    document.getElementById('backLink').href = p.status === 'current' ? 'projects-current.html' : 'projects-completed.html';
+    document.getElementById('metaBar').innerHTML =
+      '<span class="project-tag project-tag--accent">' + p.status + '</span>' +
+      '<span class="project-tag" style="background:var(--secondary);color:var(--foreground);">' + p.sector + '</span>';
+    document.getElementById('description').innerHTML = p.description.split('\n\n').map(t => '<p>' + t + '</p>').join('');
+    const rows = [
+      { icon: ICON.pin, label: 'Location', value: p.location },
+      { icon: ICON.briefcase, label: 'Client', value: p.client },
+      { icon: ICON.calendar, label: 'Duration', value: p.duration },
+      { icon: ICON.banknote, label: 'Value', value: p.value },
+    ];
+    document.getElementById('meta').innerHTML = rows.map(r =>
+      '<div class="detail-aside__row"><div class="label">' + r.icon + r.label + '</div><p class="value">' + r.value + '</p></div>'
+    ).join('');
+  }
+</script>
+
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer class="site-footer">
+  <div class="container-wide site-footer__grid">
+    <div>
+      <div class="site-footer__logo"><img src="assets/Roca Group-02.png" alt="Roca Group" width="130" height="32" /></div>
+      <p class="site-footer__lede">Building with rigour, precision and pride. Roca Group delivers landmark construction across residential, commercial, industrial and civil sectors.</p>
+      <a class="site-footer__cta" href="contact.html">Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="our-approach.html">Our Approach</a></li>
+        <li><a href="our-sectors.html">Our Sectors</a></li>
+        <li><a href="projects-current.html">Current Projects</a></li>
+        <li><a href="projects-completed.html">Completed Projects</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <ul class="site-footer__contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Head Office<br /><span style="color:hsla(40,20%,98%,0.6);font-size:0.875rem;">123 Industrial Way, City</span></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          <a href="tel:+10000000000">+1 (000) 000-0000</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+          <a href="mailto:hello@rocagroup.com">hello@rocagroup.com</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <div class="container-wide site-footer__bottom-inner">
+      <p>© <span data-year>2026</span> Roca Group. All rights reserved.</p>
+      <p>Built. Delivered. Trusted.</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
